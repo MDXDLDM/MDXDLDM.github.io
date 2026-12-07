@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN" class="js"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zihang He · Backend / Full-Stack Developer</title>
+<meta name="description" content="Zihang He — Computer Science student at Sichuan University. Backend / full-stack development, exploring AI applications and agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23EAB308'/%3E%3Ctext x='50' y='55' font-family='Georgia,serif' font-size='58' font-weight='700' text-anchor='middle' dominant-baseline='middle' fill='%2317150F'%3EZ%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fdfbf3;
+    --surface: #ffffff;
+    --ink: #191713;
+    --muted: #7a7468;
+    --line: #e9e2d2;
+    --accent: #eab308;
+    --accent-soft: #fdf3c8;
+    --accent-ink: #7c520b;
+    --shadow: 0 1px 2px rgba(25, 23, 19, .04), 0 16px 40px rgba(25, 23, 19, .06);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --maxw: 1080px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #100f0c;
+      --surface: #1a1814;
+      --ink: #f4f1e8;
+      --muted: #a39d90;
+      --line: #2b2721;
+      --accent: #facc15;
+      --accent-soft: #33290a;
+      --accent-ink: #fde047;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 18px 44px rgba(0, 0, 0, .4);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(960px 520px at 90% -12%, rgba(234, 179, 8, .18), transparent 68%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    width: min(var(--maxw), 100% - 48px);
+    margin-inline: auto;
+  }
+
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    z-index: 50;
+  }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  }
+
+  .nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 62px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+  }
+
+  .brand i {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 13.5px;
+  }
+
+  .links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color .2s ease;
+  }
+
+  .links a:hover,
+  .links a.active { color: var(--ink); }
+
+  .links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -21px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 56px;
+    align-items: center;
+    padding: 92px 0 84px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    margin: 20px 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(54px, 8.6vw, 92px);
+    font-weight: 600;
+    line-height: .96;
+    letter-spacing: -.045em;
+  }
+
+  .statement {
+    margin: 0;
+    max-width: 42ch;
+    font-size: clamp(17px, 1.9vw, 20px);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 0 8px 22px rgba(25, 23, 19, .16);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .terminal {
+    background: #17150f;
+    border: 1px solid #2d2a22;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 14px;
+    background: #1d1a14;
+    border-bottom: 1px solid #2d2a22;
+  }
+
+  .terminal-bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3f3a30;
+  }
+
+  .terminal-bar em {
+    margin-left: auto;
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #78716c;
+  }
+
+  .terminal pre {
+    margin: 0;
+    padding: 22px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 2;
+    color: #e7e5e4;
+  }
+
+  .terminal .prompt { color: #facc15; }
+  .terminal .dim { color: #78716c; }
+
+  section { padding: 88px 0; }
+
+  .sec-label {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 40px;
+  }
+
+  .lead {
+    margin: 0 0 20px;
+    font-size: clamp(20px, 2.4vw, 25px);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -.02em;
+  }
+
+  .about-copy p {
+    margin: 0 0 16px;
+    color: var(--muted);
+  }
+
+  .about-copy p:last-child { margin-bottom: 0; }
+
+  .facts {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+
+  .fact:last-child { border-bottom: 0; }
+
+  .fact span { color: var(--muted); }
+
+  .fact b {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .contact {
+    margin-top: 40px;
+    padding: 88px 0;
+    background: #17150f;
+    color: #f4f1e8;
+  }
+
+  .contact .sec-label { color: #facc15; }
+
+  .contact h2 {
+    font-size: clamp(34px, 5.4vw, 58px);
+    color: #f4f1e8;
+  }
+
+  .contact p {
+    margin: 18px 0 0;
+    max-width: 46ch;
+    color: #a8a29e;
+    font-size: 15.5px;
+  }
+
+  .contact .actions { margin-top: 28px; }
+
+  .contact .btn-primary {
+    background: #facc15;
+    color: #17150f;
+    box-shadow: none;
+  }
+
+  .contact .btn-primary:hover { background: #fde047; }
+
+  .contact .btn-ghost {
+    border-color: #3f3a30;
+    color: #e7e5e4;
+  }
+
+  .contact .btn-ghost:hover {
+    border-color: #facc15;
+    color: #facc15;
+  }
+
+  footer {
+    padding: 28px 0 48px;
+    background: #17150f;
+    color: #78716c;
+    border-top: 1px solid #2d2a22;
+  }
+
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+
+  footer a {
+    color: #a8a29e;
+    text-decoration: none;
+    border-bottom: 1px solid #4d4637;
+  }
+
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn:hover { transform: none; }
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 64px 0 56px;
+    }
+
+    .terminal { order: 2; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+
+    section { padding: 64px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { width: min(var(--maxw), 100% - 32px); }
+    .links { display: none; }
+    .contact { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true" style="transform: scaleX(0.749635);"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Zihang He</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about" class="active">About</a>
+      <a href="#contact" class="">Contact</a>
+      <a href="https://github.com/MDXDLDM">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="reveal in">
+      <span class="eyebrow">Sichuan University · Computer Science</span>
+      <h1 id="hero-title">Zihang He</h1>
+      <p class="statement">
+        I build backend services and full-stack products, and explore how
+        LLM-powered agents can make them genuinely useful.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/MDXDLDM">GitHub ↗</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="terminal reveal in" aria-hidden="true">
+      <div class="terminal-bar">
+        <span></span><span></span><span></span>
+        <em>~/profile</em>
+      </div>
+      <pre><code><span class="prompt">$</span> whoami
+Zihang He
+
+<span class="prompt">$</span> focus
+backend / full-stack
+AI applications &amp; agents
+
+<span class="prompt">$</span> stack
+java · spring · typescript
+
+<span class="prompt">$</span> base
+Sichuan University · CS
+
+<span class="dim">$ _</span></code></pre>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <span class="sec-label reveal in">About</span>
+    <h2 class="reveal in">关于我</h2>
+
+    <div class="about-grid">
+      <div class="about-copy reveal in">
+        <p class="lead">后端是底座，全栈是路径，AI 是正在探索的下一层。</p>
+        <p>
+          我是 Zihang He，四川大学计算机科学与技术专业学生。主要专注后端与全栈开发：
+          用 Java / Spring 搭建服务端，用 TypeScript 把接口接到真实可用的界面。
+        </p>
+        <p>
+          在爱学习做过后端研发，在美团做过 AI 全栈研发。两段经历让我同时接触到服务端工程
+          与 AI 应用的落地过程，也让我更在意系统边界、可维护性和真实场景里的可用性。
+        </p>
+        <p>
+          现在我在持续提升全栈能力，也在学习 Agent 相关的工程方法——从 Prompt Engineering
+          到 Harness Engineering。
+        </p>
+      </div>
+
+      <aside class="facts reveal in" aria-label="Quick facts">
+        <div class="fact"><span>School</span><b>Sichuan University</b></div>
+        <div class="fact"><span>Major</span><b>Computer Science</b></div>
+        <div class="fact"><span>Focus</span><b>Backend / Full-Stack</b></div>
+        <div class="fact"><span>Exploring</span><b>AI Applications &amp; Agents</b></div>
+        <div class="fact"><span>Internships</span><b>Meituan · Aixuexi</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="sec-label reveal in">Contact</span>
+      <h2 class="reveal in">Let's talk.</h2>
+      <p class="reveal in">欢迎交流后端开发、全栈实践与 AI 应用相关话题。</p>
+      <div class="actions reveal in">
+        <a class="btn btn-primary" href="mailto:hezihang08@qq.com">Email</a>
+        <a class="btn btn-ghost" href="https://github.com/MDXDLDM">github.com/MDXDLDM ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zihang He.</span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  const progress = document.querySelector('.progress');
+  const updateProgress = () => {
+    const el = document.documentElement;
+    const max = el.scrollHeight - el.clientHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? el.scrollTop / max : 0) + ')';
+  };
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  const navLinks = Array.from(document.querySelectorAll('.links a[href^="#"]'));
+  const linkById = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => a.classList.remove('active'));
+      const link = linkById.get(entry.target.id);
+      if (link) link.classList.add('active');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+
+  document.querySelectorAll('section[id]').forEach((s) => sectionObserver.observe(s));
+</script>
+
+
+
+</body></html>
